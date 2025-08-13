@@ -1,0 +1,112 @@
+Source Code:
+int a = 1;
+int b = 2;
+int c = 3;
+int d = 4;
+int e = 5;
+int f = 6;
+int g = 7;
+void setup()
+{
+  for(int i = 1; i <= 7; i++){
+  pinMode(i, OUTPUT);
+  }
+  
+  for(int i=8; i <= 11; i++) { 
+   pinMode(i, INPUT_PULLUP);
+  }
+  
+}
+
+void loop()
+{ 
+ int val0 = digitalRead(8);
+ int val1 = digitalRead(9);
+ int val2 = digitalRead(10);
+ int val3 = digitalRead(11);
+  
+  if(val0 == 1 && val1 == 1 && val2 == 1 && val3 == 1) {
+    clear();
+    number0();
+  } else if(val0 == 0 && val1 == 1 && val2 == 1 && val3 == 1) {
+    clear();
+    number5();
+  }
+  
+   else if(val0 == 1 && val1 == 0 && val2 == 1 && val3 == 1) {
+    clear();
+    number1();
+  }
+  
+    else if(val0 == 1 && val1 == 1 && val2 == 0 && val3 == 1) {
+    clear();
+    number7();
+  }
+  
+    else if(val0 == 1 && val1 == 1 && val2 == 1 && val3 == 0) {
+    clear();
+    number8();
+  }
+  
+  delay(1000);
+}
+
+void clear() {
+  
+  digitalWrite(a, LOW);
+  digitalWrite(b, LOW);
+  digitalWrite(c, LOW);
+  digitalWrite(d, LOW);
+  digitalWrite(e, LOW);
+  digitalWrite(f, LOW);
+  digitalWrite(g, LOW);
+}
+
+void number1() {
+  //Number 1
+  digitalWrite(b, HIGH);
+  digitalWrite(c, HIGH);
+}
+
+void number5(){
+  digitalWrite(a, HIGH);
+  digitalWrite(b, LOW);
+  digitalWrite(c, HIGH);
+  digitalWrite(d, HIGH);
+  digitalWrite(e, LOW);
+  digitalWrite(f, HIGH);
+  digitalWrite(g, HIGH);
+  
+}
+
+void number0() {
+  
+  digitalWrite(a, HIGH);
+  digitalWrite(b, HIGH);
+  digitalWrite(c, HIGH);
+  digitalWrite(d, HIGH);
+  digitalWrite(e, HIGH);
+  digitalWrite(f, HIGH);
+  digitalWrite(g, LOW);
+}
+
+void number7() {
+  digitalWrite(a, HIGH);
+  digitalWrite(b, HIGH);
+  digitalWrite(c, HIGH);
+  digitalWrite(d, LOW);
+  digitalWrite(e, LOW);
+  digitalWrite(f, LOW);
+  digitalWrite(g, LOW);
+}
+
+void number8() {
+  
+  digitalWrite(a, HIGH);
+  digitalWrite(b, HIGH);
+  digitalWrite(c, HIGH);
+  digitalWrite(d, HIGH);
+  digitalWrite(e, HIGH);
+  digitalWrite(f, HIGH);
+  digitalWrite(g, HIGH);
+}
